@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-backend
+  labels:
+    app: api-backend
+spec:
+  # The 'spec.selector.matchLabels.app' value below determines which Pods this Deployment manages.
+  # The Service will select Pods using the same label key and value under 'metadata.labels' in the Pod template.
+  selector:
+    matchLabels:
+      app: api-backend # <- This label is used by both the Deployment and the Service to select Pods
+  template:
+    metadata:
+      labels:
+        app: api-backend # <- This label must match the Service's selector to attach the Pod to the Service
+    spec:
+      containers:
+        - name: simple-express-app
+          image: 972575402721.dkr.ecr.ap-south-1.amazonaws.com/simple-expres:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: '128Mi'
+              cpu: '100m'
+            limits:
+              memory: '256Mi'
+              cpu: '500m'
