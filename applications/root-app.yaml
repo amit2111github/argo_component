@@ -11,8 +11,6 @@ spec:
     repoURL: https://github.com/amit2111github/argo_component
     targetRevision: HEAD
     path: overlays/staging/api-backend
-    directory:
-      recurse: true
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
