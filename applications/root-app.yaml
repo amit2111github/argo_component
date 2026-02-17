@@ -13,7 +13,7 @@ spec:
     path: overlays/staging/api-backend
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: staging
   syncPolicy:
     automated:
       prune: true
